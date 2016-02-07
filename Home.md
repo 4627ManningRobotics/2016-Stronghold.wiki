@@ -97,7 +97,7 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
     </pre>
 
 * lets build a startup script to launch it all:
-    <pre>
+````bash
     cat > /home/pi/vision/start_everything.sh
     # Kill everything.
     killall java
@@ -109,8 +109,7 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
     env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/code/grip/project.grip &
     sleep 5
     env LD_LIBRARY_PATH=/usr/local/lib:LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w ./www -p 1180" -i "input_uvc.so -f 15 -r 640x480 -y -n" &
-    <pre>
-
+````
 * make it executable:
     <pre>chmod 755 /home/pi/vision/start_everything.sh</pre>
 
