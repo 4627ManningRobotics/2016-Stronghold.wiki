@@ -113,6 +113,7 @@ then
         sleep 5
 fi
 env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/vision/grip/project.grip &
+^D
 ````
 * make it executable:
     <pre>chmod 755 /home/pi/vision/start_everything.sh</pre>
