@@ -99,6 +99,10 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
 * lets build a startup script to launch it all:
     <pre>
     cat > /home/pi/vision/start_everything.sh
+    # Kill everything.
+    killall java
+    killall mjpgstreamer
+    sleep 2
     # In case someone accidentally hits the 'deploy' button.
     cp /home/pi/vision/grip/core-1.1.1-all.jar /home/pi/vision/grip/grip.jar
     #
