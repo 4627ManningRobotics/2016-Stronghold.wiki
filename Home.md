@@ -52,3 +52,60 @@ Reference URLs:
         <pre>scp libntcore.so libstdc++.so.6 pi@pi4627.local:Downloads/</pre>
 
     <pre>mv ~/Downloads/lib* ~/vision/grip/</pre>
+
+***
+
+This is where the funkiness begins.
+
+The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on-a-Raspberry-Pi-2) instructs you to download a custom build of GRIP named core-1.1.1-all.jar.  Unfortunately, this file is uploaded from the host computer when you Deploy from within GRIP.  If the host computer is running Grip v1.2.0 or some other release, then you can't follow the directions.  So you need to get creative.
+
+* Install GRIP on your host computer, deploy a normal GRIP to rPi  by following the instructions on the above wiki page but without installing core-1.1.1-all.jar into your host's GRIP directory.
+    * Username: pi
+    * Password: <whatever you set it to>
+    * Address: pi4627.local
+    * Deploy Directory: /home/pi/vision/grip
+    * Java Home: /usr
+* Now you should have a 'deployed' grip:
+    <pre>
+    -rwxr-xr-x 1 pi pi      420 Feb  7 14:13 grip
+    -rw-r--r-- 1 pi pi 36375002 Feb  7 00:44 grip.jar
+    -rw-r----- 1 pi pi   610024 Feb  7 13:19 libntcore.so
+    -rw-r----- 1 pi pi  1035856 Feb  7 13:19 libstdc++.so.6
+    -rw-r--r-- 1 pi pi     4006 Feb  7 14:22 project.grip
+    </pre>
+
+* Now you need to scp core-1.1.1-all.jar from per the above Wiki page into pi4627.local:vision/grip/
+* Next you mv the deployed grip.jar out of the way and link the rPi specific one into place.
+    <pre>
+    cd vision/grip
+    mv grip.jar grip.jar.bak
+    cp core-1.1.1-all.jar grip.jar
+    </pre>
+* It should now look like this:
+    <pre>
+    -rw-r--r-- 1 pi pi 57445283 Feb  7 14:15 core-1.1.1-all.jar
+    -rwxr-xr-x 1 pi pi      420 Feb  7 14:13 grip
+    -rw-r--r-- 1 pi pi 57445283 Feb  7 00:44 grip.jar
+    -rw-r----- 1 pi pi   610024 Feb  7 13:19 libntcore.so
+    -rw-r----- 1 pi pi  1035856 Feb  7 13:19 libstdc++.so.6
+    -rw-r--r-- 1 pi pi     4006 Feb  7 14:22 project.grip
+    </pre>
+
+* Next we need to copy our project file from our host computer into pi4627.local:vision/grip/project.grip
+    <pre>
+    scp myawesomeproject.grip pi@pi4627.local:vision/grip/project.grip
+    </pre>
+
+* lets build a startup script to launch it all:
+    <pre>
+    cat > /home/pi/vision/start_everything.sh
+    env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/code/grip/project.grip &
+    sleep 5
+    env LD_LIBRARY_PATH=/usr/local/lib:LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w ./www -p 1180" -i "input_uvc.so -f 15 -r 640x480 -y -n" &
+    <pre>
+
+* make it executable:
+    <pre>chmod 755 /home/pi/vision/start_everything.sh</pre>
+
+
+
