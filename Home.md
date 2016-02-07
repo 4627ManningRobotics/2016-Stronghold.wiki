@@ -98,17 +98,21 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
 
 * lets build a startup script to launch it all:
 ````bash
-    cat > /home/pi/vision/start_everything.sh
-    # Kill everything.
-    killall java
-    killall mjpgstreamer
-    sleep 2
-    # In case someone accidentally hits the 'deploy' button.
-    cp /home/pi/vision/grip/core-1.1.1-all.jar /home/pi/vision/grip/grip.jar
-    #
-    env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/code/grip/project.grip &
-    sleep 5
-    env LD_LIBRARY_PATH=/usr/local/lib:LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w ./www -p 1180" -i "input_uvc.so -f 15 -r 640x480 -y -n" &
+#!/bin/sh
+# Kill everything.
+killall -q java
+killall -q mjpgstreamer
+sleep 2
+# In case someone accidentally hits the 'deploy' button.
+cd /home/pi/vision/grip
+cp /home/pi/vision/grip/core-1.1.1-all.jar /home/pi/vision/grip/grip.jar
+#
+if [ -f /dev/video ];
+then
+        env LD_LIBRARY_PATH=/usr/local/lib:LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w ./www -p 1180" -i "input_uvc.so -f 15 -r 640x480 -y -n" &
+        sleep 5
+fi
+env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/vision/grip/project.grip &
 ````
 * make it executable:
     <pre>chmod 755 /home/pi/vision/start_everything.sh</pre>
