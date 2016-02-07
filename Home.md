@@ -111,4 +111,11 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
     <pre>chmod 755 /home/pi/vision/start_everything.sh</pre>
 
 
+***
+
+If you got this far, it should be functional.   Don't use the "Deploy" button within GRIP because you will clobber the custom rPi2 version.  You need to manually upload your new project file from your desktop to the rPi2:
+<pre> scp myawesomeproject.grip pi@pi4627:vision/grip/project.grip </pre>
+and restart grip:
+<pre> ssh pi@pi4627 vision/start_everything.sh</pre>
+
 
