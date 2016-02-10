@@ -57,9 +57,9 @@ Reference URLs:
 
 This is where the funkiness begins.
 
-The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on-a-Raspberry-Pi-2) instructs you to download a custom build of GRIP named core-1.1.1-all.jar.  Unfortunately, this file is uploaded from the host computer when you Deploy from within GRIP.  If the host computer is running Grip v1.2.0 or some other release, then you can't follow the directions.  So you need to get creative.
+The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on-a-Raspberry-Pi-2) instructs you to download a custom build of GRIP named core-1.2.0-5-g3a658db-all.jar.  Unfortunately, this file is uploaded from the host computer when you Deploy from within GRIP.  If the host computer is running Grip v1.2.0 or some other release, then you can't follow the directions.  So you need to get creative.
 
-* Install GRIP on your host computer, deploy a normal GRIP to rPi  by following the instructions on the above wiki page but without installing core-1.1.1-all.jar into your host's GRIP directory.
+* Install GRIP on your host computer, deploy a normal GRIP to rPi  by following the instructions on the above wiki page but without installing core-1.2.0-5-g3a658db-all.jar into your host's GRIP directory.
     * Username: pi
     * Password: <whatever you set it to>
     * Address: pi4627.local
@@ -74,16 +74,16 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
     -rw-r--r-- 1 pi pi     4006 Feb  7 14:22 project.grip
     </pre>
 
-* Now you need to scp core-1.1.1-all.jar from per the above Wiki page into pi4627.local:vision/grip/
+* Now you need to scp core-1.2.0-5-g3a658db-all.jar from per the above Wiki page into pi4627.local:vision/grip/
 * Next you mv the deployed grip.jar out of the way and link the rPi specific one into place.
     <pre>
     cd vision/grip
     mv grip.jar grip.jar.bak
-    cp core-1.1.1-all.jar grip.jar
+    cp core-1.2.0-5-g3a658db-all.jar grip.jar
     </pre>
 * It should now look like this:
     <pre>
-    -rw-r--r-- 1 pi pi 57445283 Feb  7 14:15 core-1.1.1-all.jar
+    -rw-r--r-- 1 pi pi 57445283 Feb  7 14:15 core-1.2.0-5-g3a658db-all.jar
     -rwxr-xr-x 1 pi pi      420 Feb  7 14:13 grip
     -rw-r--r-- 1 pi pi 57445283 Feb  7 00:44 grip.jar
     -rw-r----- 1 pi pi   610024 Feb  7 13:19 libntcore.so
@@ -105,7 +105,7 @@ killall -q mjpgstreamer
 sleep 2
 # In case someone accidentally hits the 'deploy' button.
 cd /home/pi/vision/grip
-cp /home/pi/vision/grip/core-1.1.1-all.jar /home/pi/vision/grip/grip.jar
+cp /home/pi/vision/grip/core-1.2.0-5-g3a658db-all.jar /home/pi/vision/grip/grip.jar
 #
 if [ -f /dev/video ];
 then
