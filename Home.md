@@ -118,6 +118,10 @@ env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/visi
 * make it executable:
     <pre>chmod 755 /home/pi/vision/start_everything.sh</pre>
 
+* add the following to /etc/rc.local, just before the "exit 0" at the bottom:
+    <pre>/home/pi/vision/start_everything.sh &</pre>
+
+  That will start GRIP at boot.  Seems to take 32 seconds from power-on before contours are published in the network tables.
 
 ***
 
