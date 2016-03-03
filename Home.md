@@ -30,7 +30,7 @@ Reference URLs:
     <pre>mkdir -p ~/vision/grip</pre>
 
 * Install a bunch of packages:
-    <pre> sudo apt-get update && sudo apt-get -y install oracle-java8-jdk git cmake ligjpeg8-dev</pre>
+    <pre> sudo apt-get update && sudo apt-get -y install oracle-java8-jdk git cmake libjpeg8-dev</pre>
 
 * Install mjpg-streamer
     <pre> 
