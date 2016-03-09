@@ -101,7 +101,7 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
 #!/bin/sh
 # Kill everything.
 killall -q java
-killall -q mjpgstreamer
+killall -q mjpg_streamer
 sleep 2
 # In case someone accidentally hits the 'deploy' button.
 cd /home/pi/vision/grip
@@ -110,7 +110,6 @@ cp /home/pi/vision/grip/core-1.2.0-5-g3a658db-all.jar /home/pi/vision/grip/grip.
 if [ -e /dev/video0 ];
 then
         env LD_LIBRARY_PATH=/usr/local/lib:LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w /usr/local/www -p 1180" -i "input_uvc.so -f 15 -r 320x200 -y -n" &
-        sleep 5
 fi
 env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/vision/grip/project.grip &
 ^D
