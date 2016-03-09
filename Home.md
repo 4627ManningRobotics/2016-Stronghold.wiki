@@ -125,8 +125,8 @@ env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/visi
 ***
 
 If you got this far, it should be functional.   Don't use the "Deploy" button within GRIP because you will clobber the custom rPi2 version.  You need to manually upload your new project file from your desktop to the rPi2:
-<pre> scp myawesomeproject.grip pi@pi4627:vision/grip/project.grip </pre>
+<pre> scp myawesomeproject.grip pi@pi4627.local:vision/grip/project.grip </pre>
 and restart grip:
-<pre> ssh pi@pi4627 vision/start_everything.sh</pre>
+<pre> ssh pi@pi4627.local vision/start_everything.sh</pre>
 
 
