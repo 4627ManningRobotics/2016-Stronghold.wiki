@@ -109,9 +109,9 @@ cp /home/pi/vision/grip/core-1.2.0-5-g3a658db-all.jar /home/pi/vision/grip/grip.
 #
 if [ -e /dev/video0 ];
 then
-        env LD_LIBRARY_PATH=/usr/local/lib:LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w /usr/local/www -p 1180" -i "input_uvc.so -f 15 -r 320x200 -y -n" &
+        env LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH mjpg_streamer -o "output_http.so -w /usr/local/www -p 1180" -i "input_uvc.so -f 15 -r 320x200 -y -n" &
 fi
-env LD_LIBRARY_PATH=/home/pi/vision/grip:LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/vision/grip/project.grip &
+env LD_LIBRARY_PATH=/home/pi/vision/grip:$LD_LIBRARY_PATH java -jar /home/pi/vision/grip/grip.jar /home/pi/vision/grip/project.grip &
 ^D
 ````
 * make it executable:
