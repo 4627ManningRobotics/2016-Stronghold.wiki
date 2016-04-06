@@ -102,6 +102,7 @@ The [wiki page](https://github.com/WPIRoboticsProjects/GRIP/wiki/Running-GRIP-on
 # Kill everything.
 killall -q java
 killall -q mjpg_streamer
+sudo rm -f /root/GRIP.log*
 sleep 2
 # In case someone accidentally hits the 'deploy' button.
 cd /home/pi/vision/grip
